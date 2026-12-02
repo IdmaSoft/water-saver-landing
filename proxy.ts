@@ -26,14 +26,16 @@ function localeFromHeader(header: string | null): SupportedLocale | undefined {
 }
 
 export function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  // nextUrl.pathname excludes the basePath (/water-saver), so "/" is the app root.
+  const { pathname, basePath } = request.nextUrl;
   const maybeLocale = pathname.split("/")[1];
 
   if (isValidLocale(maybeLocale)) {
     const response = NextResponse.next();
     if (request.cookies.get(LOCALE_COOKIE_NAME)?.value !== maybeLocale) {
       response.cookies.set(LOCALE_COOKIE_NAME, maybeLocale, {
-        path: "/",
+        // Scoped to this app so it doesn't clash with other IdmaSoft sites on the same domain.
+        path: basePath || "/",
         maxAge: LOCALE_COOKIE_MAX_AGE,
         sameSite: "lax",
       });
@@ -55,5 +57,7 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next|api|.*\..*).*)"],
+  // "/" is listed on its own so the bare base path (/water-saver, no trailing slash) also redirects.
+  // "\\." keeps the backslash in the regex: with a single "\." JS drops it and "/en" would be skipped.
+  matcher: ["/", "/((?!_next|api|.*\\..*).*)"],
 };

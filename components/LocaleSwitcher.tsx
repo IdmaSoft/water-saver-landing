@@ -1,3 +1,4 @@
+import { site } from "@/lib/site";
 import { LOCALES, type Dictionary, type Locale } from "@/lib/getDictionary";
 
 type Props = {
@@ -15,7 +16,7 @@ export default function LocaleSwitcher({ locale, dictionary }: Props) {
         return (
           <a
             key={option.locale}
-            href={`/${option.locale}`}
+            href={`${site.basePath}/${option.locale}`}
             hrefLang={option.locale}
             lang={option.locale}
             aria-current={active ? "page" : undefined}

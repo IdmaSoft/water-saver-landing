@@ -15,7 +15,7 @@ npm run dev            # http://localhost:3000
 
 | Variable | Uso |
 |---|---|
-| `NEXT_PUBLIC_APP_URL` | URL pública (canonical, hreflang, Open Graph, sitemap). En Vercel: el dominio final. |
+| `NEXT_PUBLIC_APP_URL` | URL pública con su subruta (canonical, hreflang, Open Graph, sitemap). En producción: `https://idmasoft.com/water-saver`. El `basePath` de Next.js se toma de su ruta (`/water-saver`); en local queda vacío. |
 
 ## Idiomas
 
@@ -34,7 +34,9 @@ npm run dev            # http://localhost:3000
 
 ## Despliegue en Vercel
 
-Importa el repositorio en Vercel (framework Next.js, sin configuración extra) y define `NEXT_PUBLIC_APP_URL`.
+Importa el repositorio en Vercel (framework Next.js, sin configuración extra) y define `NEXT_PUBLIC_APP_URL=https://idmasoft.com/water-saver`. El `basePath` se fija al compilar: si cambias la variable, vuelve a desplegar.
+
+El sitio responde en `<deploy>.vercel.app/water-saver`. En Cloudflare, `idmasoft.com/water-saver/*` debe apuntar a ese despliegue conservando la ruta `/water-saver` (igual que `/sellerresponder`).
 
 ## Tecnología
 
